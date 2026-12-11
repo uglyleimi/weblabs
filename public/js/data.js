@@ -1,3 +1,4 @@
+
 const models = [
   { id: 1, name: "EcoCabin Nest 20", size: 20, price: 24900, material: "Дерево + скло вол.", status: "available" },
   { id: 2, name: "EcoCabin Solo 18", size: 18, price: 21500, material: "Дерево", status: "available" },

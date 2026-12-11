@@ -29,6 +29,7 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* --- Controls (search/sort) --- */
 .controls {
   display: flex;
   gap: 10px;
@@ -54,6 +55,7 @@ nav a:hover {
   width: 200px;
 }
 
+/* --- Models grid (view page) --- */
 .models-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -118,4 +120,58 @@ nav a:hover {
   display: flex;
   justify-content: space-between;
   font-weight: 600;
+}
+
+/* --- Forms (create/edit) --- */
+form {
+  max-width: 340px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e0e4e7;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 7px 9px;
+  margin-top: 4px;
+  border: 1px solid #ccd3d8;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+input:disabled,
+select:disabled {
+  background: #f0f2f3;
+  color: #9aa2a7;
+}
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 10px;
+  background: #26353b;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #9aa2a7;
+  cursor: not-allowed;
+}
+
+button:not(:disabled):hover {
+  background: #3a4e56;
 }
