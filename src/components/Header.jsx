@@ -1,11 +1,12 @@
+import { Link, NavLink } from 'react-router-dom';
+
 function Header() {
   return (
     <header className="header">
-      <a href="/" className="logo">Tea Time</a>
+      <Link to="/" className="logo">Tea Time</Link>
       <nav className="nav">
-        <a href="/">Main</a>
-        <a href="/">Shop</a>
-        <a href="/">Cart</a>
+        <NavLink to="/" end>Main</NavLink>
+        <NavLink to="/catalog">Shop</NavLink>
       </nav>
     </header>
   );

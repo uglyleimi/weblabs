@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ProductCard from './ProductCard';
+import PrimaryButton from './PrimaryButton';
 import { products } from '../data/products';
 
 function FeaturedProducts() {
@@ -15,7 +16,7 @@ function FeaturedProducts() {
       </div>
       {count < products.length && (
         <div className="center">
-          <button className="btn btn-green" type="button" onClick={() => setCount(count + 3)}>Показати ще</button>
+          <PrimaryButton onClick={() => setCount(count + 3)}>Показати ще</PrimaryButton>
         </div>
       )}
     </section>

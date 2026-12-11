@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function ProductCard({ product }) {
   return (
     <article className="card">
@@ -12,7 +14,7 @@ function ProductCard({ product }) {
       <h3>{product.title}</h3>
       <div className="card-bottom">
         <b>{product.price} грн</b>
-        <button className="btn btn-outline" type="button">Детальніше</button>
+        <Link to={`/catalog/${product.id}`} className="btn btn-outline">Детальніше</Link>
       </div>
     </article>
   );
