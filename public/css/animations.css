@@ -1,0 +1,115 @@
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes rotate {
+  0% { transform: translateX(0px) rotate(-360deg); opacity: 1; }
+  50% { transform: translateX(0px) rotate(360deg); opacity: 1; }
+}
+
+.button:hover {
+  animation: shake 0.5s forwards;
+}
+
+.play:hover::before {
+  animation: rotate 1.5s ease 0s forwards;
+}
+
+.hero nav a:not(.logo, .button) {
+  transition: color 0.3s ease;
+}
+
+.usp .scene {
+  perspective: 1000px;
+}
+
+.usp .card {
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+.flip-checkbox:checked ~ .card {
+  transform: rotateY(180deg);
+}
+
+.usp .face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.usp .front {
+  transform: rotateY(0deg);
+}
+
+.usp .back {
+  transform: rotateY(180deg);
+}
+
+.burger span {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-checkbox:checked ~ .burger span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-checkbox:checked ~ .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-checkbox:checked ~ .burger span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-links {
+  transition: max-height 0.3s ease;
+}
+
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.play::before {
+  animation: pulse 2s infinite;
+}
+
+
+.features > div {
+  transition: transform 0.3s ease;
+}
+
+.features > div:hover {
+  transform: translateY(-4px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text h1 {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero-text p {
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}

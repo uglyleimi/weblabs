@@ -11,14 +11,22 @@
   <link rel="stylesheet" href="css/innovation.css">
   <link rel="stylesheet" href="css/usp.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
   <header class="hero">
     <nav>
       <a href="#" class="logo"><img src="images/logo.png" alt=""><span>EcoCabins</span></a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+      <label for="menu-toggle" class="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </label>
+
       <div class="nav-links">
-        <a href="#">Modellen</a>
+        <a href="models-view.html">Modellen</a>
         <a href="#">Kopen</a>
         <a href="#">Huren</a>
         <a href="#">Nieuws</a>
@@ -52,11 +60,15 @@
 
   <section class="usp">
     <div class="scene">
-      <div class="card">
+      <input type="checkbox" id="flip-photo" class="flip-checkbox">
+      <label for="flip-photo" class="card">
         <div class="face front">
           <img src="images/usp.png" alt="EcoCabin exterior">
         </div>
-      </div>
+        <div class="face back">
+          <img src="images/vasya.png" alt="Vasya">
+        </div>
+      </label>
     </div>
 
     <div class="features">
