@@ -24,3 +24,5 @@ export const products = [
   { id: 11, title: 'Чайник глиняний 300 мл', category: 'Посуд', price: 680, color: '#dfe6e8' },
   { id: 12, title: 'Чахай (глечик) 400 мл', category: 'Посуд', price: 350, color: '#dfe6e8' },
 ];
+
+export const featured = products;
