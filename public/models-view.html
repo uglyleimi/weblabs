@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модельний ряд</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>Модельний ряд EcoCabins</h1>
+
+<nav>
+  <a href="index.html">На головну</a>
+</nav>
+
+<div class="controls">
+  <input type="text" id="searchInput" placeholder="Пошук за назвою або матеріалом...">
+
+  <select id="sortSelect">
+    <option value="">Сортувати за...</option>
+    <option value="price-asc">Ціна (зростання)</option>
+    <option value="price-desc">Ціна (спадання)</option>
+    <option value="size-asc">Площа (зростання)</option>
+    <option value="size-desc">Площа (спадання)</option>
+    <option value="name-asc">Назва (А → Я)</option>
+  </select>
+</div>
+
+<div class="models-grid" id="modelsGrid"></div>
+
+<div class="summary">
+  <span id="countLabel">Показано: 0 моделей</span>
+  <span id="totalLabel">Загальна вартість: €0</span>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
