@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Додати модель</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<h1>Додати нову модель</h1>
+<nav>
+  <a href="models-view.html">До списку моделей</a>
+  <a href="edit.html">Редагувати модель</a>
+</nav>
+
+<form id="createForm">
+
+  <label for="name">Назва моделі</label>
+  <input type="text" id="name" required minlength="3" maxlength="40">
+
+  <label for="size">Площа, м²</label>
+  <input type="number" id="size" required min="10" max="100">
+
+  <label for="price">Ціна, €</label>
+  <input type="number" id="price" required min="1000" max="100000">
+
+  <label for="material">Матеріал</label>
+  <select id="material" required>
+    <option value="" disabled selected>Оберіть...</option>
+    <option value="Дерево">Дерево</option>
+    <option value="Дерево + сталь">Дерево + сталь</option>
+    <option value="Дерево + скло вол.">Дерево + скло вол.</option>
+  </select>
+
+  <label for="status">Статус</label>
+  <select id="status" required>
+    <option value="" disabled selected>Оберіть...</option>
+    <option value="available">В наявності</option>
+    <option value="sold">Продано</option>
+  </select>
+
+  <button type="submit">Зберегти модель</button>
+</form>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
