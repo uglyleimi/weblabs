@@ -1,0 +1,15 @@
+.innovation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 40px;
+  padding: 66px var(--side) 80px;
+}
+
+.innovation h2 {
+  grid-column: 1 / -1;
+}
+
+.innovation p {
+  line-height: 24px;
+  opacity: 0.7;
+}

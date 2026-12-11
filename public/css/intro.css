@@ -1,0 +1,28 @@
+.intro {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--side);
+  background: #fff;
+  color: #222F33;
+}
+
+.intro-text {
+  width: 400px;
+  margin-top: 56px;
+}
+
+.intro h2 {
+  margin-bottom: 10px;
+}
+
+.intro p {
+  margin-bottom: 40px;
+  line-height: 26px;
+  color: #646D70;
+}
+
+.intro img {
+  width: 44%;
+  aspect-ratio: 354 / 399;
+  object-fit: cover;
+}

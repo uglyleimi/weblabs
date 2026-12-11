@@ -1,0 +1,60 @@
+.usp {
+  display: flex;
+  gap: 75px;
+  padding: 85px var(--side);
+  background: #fff;
+  color: #222F33;
+}
+
+.flip-checkbox {
+  display: none !important;
+}
+
+.usp .scene {
+  width: 44%;
+  aspect-ratio: 355 / 362;
+  flex-shrink: 0;
+}
+
+.usp .card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.usp .face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.usp .face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.features {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 37px 60px;
+  align-content: start;
+  margin-top: 4px;
+}
+
+.features h3 {
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.features p {
+  font-size: 12px;
+  line-height: 22px;
+  color: #8E9598;
+}

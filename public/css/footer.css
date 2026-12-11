@@ -1,0 +1,16 @@
+footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 92px;
+  padding: 0 5%;
+  background: #222F33;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.footer-links {
+  display: flex;
+  gap: 30px;
+  justify-self: end;
+}
