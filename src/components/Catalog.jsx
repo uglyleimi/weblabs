@@ -1,24 +1,52 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ProductCard from './ProductCard';
 import Input from './Input';
 import Select from './Select';
 import SecondaryButton from './SecondaryButton';
-import { products, categories } from '../data/products';
+import Loader from './Loader';
+import { getProducts, getCategories } from '../api/api';
 
 function Catalog() {
+
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
 
-  const filtered = products.filter((p) => {
-    const text = (p.title + ' ' + p.category).toLowerCase();
-    const okSearch = text.includes(search.toLowerCase());
-    const okCategory = category === 'all' || p.category === category;
-    const okMin = minPrice === '' || p.price >= Number(minPrice);
-    const okMax = maxPrice === '' || p.price <= Number(maxPrice);
-    return okSearch && okCategory && okMin && okMax;
-  });
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    getCategories()
+      .then(setCategories)
+      .catch(() => setError('Не вдалося завантажити категорії'));
+  }, []);
+
+  useEffect(() => {
+    let ignore = false;
+    setLoading(true);
+    setError('');
+
+    const timer = setTimeout(() => {
+      getProducts({ search, category, minPrice, maxPrice })
+        .then((data) => {
+          if (!ignore) setProducts(data);
+        })
+        .catch(() => {
+          if (!ignore) setError('Не вдалося завантажити товари');
+        })
+        .finally(() => {
+          if (!ignore) setLoading(false);
+        });
+    }, 300);
+
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+    };
+  }, [search, category, minPrice, maxPrice]);
 
   const categoryOptions = [
     { value: 'all', label: 'Усі категорії' },
@@ -35,6 +63,7 @@ function Catalog() {
   return (
     <section className="catalog">
       <h2>Каталог</h2>
+
       <div className="filters">
         <Input label="Пошук" value={search} onChange={setSearch} placeholder="Назва або категорія" />
         <Select label="Категорія" value={category} onChange={setCategory} options={categoryOptions} />
@@ -42,13 +71,22 @@ function Catalog() {
         <Input label="Ціна до" type="number" value={maxPrice} onChange={setMaxPrice} placeholder="1000" />
         <SecondaryButton onClick={reset}>Скинути</SecondaryButton>
       </div>
-      <p className="found">Знайдено: {filtered.length}</p>
-      <div className="cards">
-        {filtered.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-      {filtered.length === 0 && <p>Нічого не знайдено</p>}
+
+      {error && <p className="error">{error}</p>}
+
+      {loading ? (
+        <Loader />
+      ) : (
+        <>
+          <p className="found">Знайдено: {products.length}</p>
+          <div className="cards">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+          {products.length === 0 && !error && <p>Нічого не знайдено</p>}
+        </>
+      )}
     </section>
   );
 }

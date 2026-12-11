@@ -1,11 +1,40 @@
+import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import PrimaryButton from './PrimaryButton';
 import SecondaryButton from './SecondaryButton';
-import { products } from '../data/products';
+import Loader from './Loader';
+import { getProduct } from '../api/api';
 
 function Item() {
   const { id } = useParams();
-  const product = products.find((p) => p.id === Number(id));
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let ignore = false;
+    setLoading(true);
+
+    getProduct(id)
+      .then((data) => {
+        if (!ignore) setProduct(data);
+      })
+      .catch(() => {
+        if (!ignore) setProduct(null);
+      })
+      .finally(() => {
+        if (!ignore) setLoading(false);
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [id]);
+
+  useEffect(() => {
+    document.title = product ? product.title : 'Tea Time';
+  }, [product]);
+
+  if (loading) return <Loader />;
 
   if (!product) {
     return (
@@ -30,6 +59,7 @@ function Item() {
         <span className="chip">{product.category}</span>
         <h2>{product.title}</h2>
         <p className="item-price">{product.price} грн</p>
+
         <div className="item-buttons">
           <SecondaryButton to="/catalog">Назад до каталогу</SecondaryButton>
         </div>
